@@ -31,9 +31,19 @@ export default function AdminLayout({ children }) {
   }, []);
 
   return (
-    <div className={styles.adminLayout}>
-      <AdminHeader />
-      <AdminSidebar />
+    <div className={styles.layout}>
+      <AdminHeader sidebarOpen={sidebarOpen} onToggleSidebar={toggleSidebar} />
+
+      <AdminSidebar isOpen={sidebarOpen} onClose={closeSidebar} />
+
+      {sidebarOpen && (
+        <div
+          className={styles.overlay}
+          onClick={closeSidebar}
+          aria-hidden="true"
+        />
+      )}
+
       <main className={styles.content}>{children}</main>
     </div>
   );

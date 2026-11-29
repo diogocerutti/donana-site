@@ -1,12 +1,66 @@
-.adminSidebar {
-  color: rgb(69, 112, 161);
+.sidebar {
+  grid-area: sidebar;
   position: fixed;
-  border: solid;
-  width: fit-content;
-  height: 100%;
+  top: var(--header-height);
+  left: 0;
+  bottom: 0;
+  width: var(--sidebar-width);
+  background-color: #334155;
+  padding: 16px;
+  overflow-y: auto;
+  z-index: 20;
+
+  visibility: hidden;
+  transform: translateX(-100%);
+  transition:
+    transform 0.25s ease,
+    visibility 0.25s;
 }
 
-.items {
+.open {
+  visibility: visible;
+  transform: translateX(0);
+}
+
+.menu {
   display: flex;
   flex-direction: column;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 6px;
+  color: #e2e8f0;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+.link:hover {
+  background-color: #475569;
+}
+
+.active {
+  background-color: #475569;
+  color: white;
+}
+
+/* Desktop */
+@media (min-width: 768px) {
+  .sidebar {
+    position: relative;
+    top: auto;
+    left: auto;
+    bottom: auto;
+    width: 100%;
+    transform: none;
+    visibility: visible;
+    transition: none;
+  }
 }
