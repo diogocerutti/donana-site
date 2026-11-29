@@ -18,7 +18,7 @@ export default function AdminHeader({ sidebarOpen, onToggleSidebar }) {
           {sidebarOpen ? <X /> : <Menu />}
         </button>
 
-        <h1>Admin Panel</h1>
+        <h1>Painel Administrativo</h1>
       </div>
 
       <div className={styles.profile}>Administrador</div>

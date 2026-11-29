@@ -9,22 +9,27 @@ import styles from "./admSidebar.module.css";
 
 const menuItems = [
   {
-    label: "Dashboard",
+    label: "Dados da empresa",
     href: "/admin",
     icon: LayoutDashboard,
   },
   {
-    label: "Produtos",
+    label: "Página Principal",
     href: "/admin/products",
     icon: Package,
   },
   {
-    label: "Usuários",
+    label: "Menu",
     href: "/admin/users",
     icon: Users,
   },
   {
-    label: "Configurações",
+    label: "Página Sobre Nós",
+    href: "/admin/settings",
+    icon: Settings,
+  },
+  {
+    label: "Página de Contato",
     href: "/admin/settings",
     icon: Settings,
   },
