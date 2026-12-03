@@ -3,34 +3,34 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-import { LayoutDashboard, Package, Users, Settings } from "lucide-react";
+import { Star, Settings, Home, ForkKnife, Contact } from "lucide-react";
 
 import styles from "./admSidebar.module.css";
 
 const menuItems = [
   {
-    label: "Dados da empresa",
-    href: "/admin",
-    icon: LayoutDashboard,
-  },
-  {
     label: "Página Principal",
-    href: "/admin/products",
-    icon: Package,
+    href: "/admin/principal",
+    icon: Home,
   },
   {
-    label: "Menu",
-    href: "/admin/users",
-    icon: Users,
+    label: "Página Menu",
+    href: "/admin/menu",
+    icon: ForkKnife,
   },
   {
     label: "Página Sobre Nós",
-    href: "/admin/settings",
-    icon: Settings,
+    href: "/admin/sobre-nos",
+    icon: Star,
   },
   {
     label: "Página de Contato",
-    href: "/admin/settings",
+    href: "/admin/contato",
+    icon: Contact,
+  },
+  {
+    label: "Dados da Empresa",
+    href: "/admin/dados",
     icon: Settings,
   },
 ];

@@ -1,8 +1,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import AdminHeader from "../_components/header/adminHeader";
-import AdminSidebar from "../_components/sidebar/adminSidebar";
+import AdminHeader from "./_components/header/adminHeader";
+import AdminSidebar from "./_components/sidebar/adminSidebar";
 import styles from "./layout.module.css";
 
 export default function AdminLayout({ children }) {
