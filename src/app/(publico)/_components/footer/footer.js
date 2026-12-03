@@ -42,7 +42,7 @@ export default function Footer() {
       <div className={styles.footerItem}>
         <p className={`${styles.title} ${playfair.className}`}>Opções</p>
         <Navigator fontSize="14px" />
-        <Link href="/admin">Área Restrita</Link>
+        <Link href="/admin/login">Área Restrita</Link>
       </div>
       <div className={styles.footerItem}>
         <p className={`${styles.title} ${playfair.className}`}>Contato</p>

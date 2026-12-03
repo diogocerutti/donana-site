@@ -1,0 +1,125 @@
+.pagina {
+  --marrom: #633b2a;
+  --texto: #332016;
+  display: grid;
+  place-items: center;
+  min-block-size: 100svh;
+  padding: clamp(1rem, 5vw, 3rem);
+  background: radial-gradient(ellipse at top left, #fbf4e9, #e4cdb8);
+  color: var(--texto);
+}
+
+.pagina,
+.pagina * {
+  box-sizing: border-box;
+}
+
+.cartao {
+  inline-size: min(100%, 29rem);
+  min-inline-size: 0;
+  padding: clamp(1.25rem, 6vw, 3rem);
+  border: 1px solid #d8c2b0;
+  border-block-start: 4px solid var(--marrom);
+  border-radius: 1.25rem;
+  background: #fffaf5;
+  box-shadow: 0 1.2rem 3rem #4c2b1726;
+}
+
+.cartao h1 {
+  margin: 0;
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+.intro {
+  margin: 0.75rem 0 1.75rem;
+  color: #674c3d;
+  line-height: 1.5;
+}
+
+.formulario,
+.campo {
+  display: grid;
+}
+
+.formulario {
+  gap: 1rem;
+}
+
+.campo {
+  gap: 0.4rem;
+}
+
+.campo label {
+  font-weight: 650;
+}
+
+.campo input,
+.cartao button {
+  font: inherit;
+}
+
+.campo input {
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 3rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #a88a75;
+  border-radius: 0.6rem;
+  background: #fffefc;
+  color: var(--texto);
+}
+
+.campoSenha {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.5rem;
+}
+
+.campoSenha button {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #a88a75;
+  border-radius: 0.6rem;
+  background: #fffefc;
+  color: var(--marrom);
+  cursor: pointer;
+}
+
+.cartao .entrar {
+  min-block-size: 3rem;
+  padding: 0.65rem 1rem;
+  border: 0;
+  border-radius: 0.6rem;
+  color: #fffaf5;
+  background: var(--marrom);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.entrar:hover {
+  background: #45291d;
+}
+
+.campoSenha button:hover {
+  background: #ecdbc9;
+}
+
+.cartao :is(input, button, a):focus-visible {
+  outline: 2px solid var(--marrom);
+  outline-offset: 3px;
+}
+
+.erro {
+  margin: 0;
+  color: #96372c;
+  font-size: 0.9rem;
+}
+
+.voltar {
+  display: inline-block;
+  margin-block-start: 1.5rem;
+  color: var(--marrom);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
