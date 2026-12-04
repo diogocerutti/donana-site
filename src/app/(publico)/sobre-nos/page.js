@@ -13,7 +13,10 @@ import interno5 from "@/public/img/interno5.jpeg";
 import entrada from "@/public/img/entrada.jpeg";
 
 import { playfair } from "@/fonts/fonts";
-import { GlobalTitle, GlobalSubtitle } from "@/components/text/text";
+import {
+  GlobalTitle,
+  GlobalSubtitle,
+} from "@/app/(publico)/_components/text/text";
 import { GlobalArrowLeft, GlobalArrowRight } from "@/components/svg/svg";
 import { RiZoomInFill } from "react-icons/ri";
 import { IoMdClose } from "react-icons/io";

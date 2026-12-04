@@ -1,0 +1,10 @@
+.adminTitle {
+  font-size: clamp(32px, 4vw, 50px);
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.adminSubtitle {
+  font-size: clamp(18px, 4vw, 25px);
+  text-align: justify;
+}

@@ -1,6 +1,9 @@
 import styles from "./location.module.css";
 
-import { GlobalTitle, GlobalSubtitle } from "@/components/text/text";
+import {
+  GlobalTitle,
+  GlobalSubtitle,
+} from "@/app/(publico)/_components/text/text";
 
 export default function Location() {
   return (

@@ -4,7 +4,10 @@ import torta from "@/public/img/torta.png";
 import pizzas from "@/public/img/pizzas.jpeg";
 import docinhos from "@/public/img/docinhos.jpeg";
 import buffetret from "@/public/img/buffet-ret.png";
-import { GlobalTitle, GlobalSubtitle } from "@/components/text/text";
+import {
+  GlobalTitle,
+  GlobalSubtitle,
+} from "@/app/(publico)/_components/text/text";
 
 import { playfair } from "@/fonts/fonts";
 
