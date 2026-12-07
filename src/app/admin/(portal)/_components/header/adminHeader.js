@@ -2,8 +2,24 @@
 
 import { Menu, X } from "lucide-react";
 import styles from "./adminHeader.module.css";
+import { useState } from "react";
+import { authClient } from "@/lib/auth-client";
 
-export default function AdminHeader({ sidebarOpen, onToggleSidebar }) {
+export default function AdminHeader({ sidebarOpen, onToggleSidebar, user }) {
+  const [saindo, setSaindo] = useState(false);
+  const [erro, setErro] = useState("");
+  async function sair() {
+    setSaindo(true);
+    setErro("");
+    try {
+      const result = await authClient.signOut();
+      if (result.error) throw new Error("Logout failed");
+      window.location.replace("/admin/login");
+    } catch {
+      setErro("Não foi possível sair. Tente novamente.");
+      setSaindo(false);
+    }
+  }
   return (
     <header className={styles.header}>
       <div className={styles.left}>
@@ -21,7 +37,13 @@ export default function AdminHeader({ sidebarOpen, onToggleSidebar }) {
         <h1>Painel Administrativo</h1>
       </div>
 
-      <div className={styles.profile}>Administrador</div>
+      <div className={styles.profile}>
+        <span>{user.name} — {user.role === "administrador" ? "Administrador" : "Operador"}</span>
+        <button type="button" onClick={sair} disabled={saindo}>
+          {saindo ? "Saindo..." : "Sair"}
+        </button>
+        {erro && <span role="alert">{erro}</span>}
+      </div>
     </header>
   );
 }

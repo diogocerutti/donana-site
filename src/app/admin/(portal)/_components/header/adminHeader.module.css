@@ -32,6 +32,24 @@
 
 .profile {
   font-size: 14px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.profile button {
+  padding: 6px 12px;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.profile button:disabled {
+  opacity: 0.6;
+  cursor: wait;
 }
 
 /* Desktop */

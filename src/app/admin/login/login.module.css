@@ -97,8 +97,13 @@
   cursor: pointer;
 }
 
-.entrar:hover {
+.entrar:hover:not(:disabled) {
   background: #45291d;
+}
+
+.entrar:disabled {
+  opacity: 0.65;
+  cursor: wait;
 }
 
 .campoSenha button:hover {
