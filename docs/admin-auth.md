@@ -65,6 +65,13 @@ em minúsculas. Omita `user.id` e `account.id`: o banco os gera automaticamente.
 Use o ID retornado ao criar o usuário em `account.userId` e sua representação
 textual em `account.accountId`. Nenhuma conta permanente foi criada nesta etapa.
 
+Para gerar o hash no Windows ou Linux, execute `npm run auth:hash` na raiz do
+projeto. O script solicita e confirma a senha com digitação oculta, valida o
+comprimento (12 a 128 caracteres) e imprime apenas o hash do Better Auth.
+Não grava a senha em arquivos nem altera o banco. Copie o resultado para
+`account.password`. Esse comando evita problemas de aspas de scripts passados
+diretamente ao terminal com `node -e`.
+
 ## Proteção de novas funcionalidades
 
 Cada página protegida chama `requirePanelUser()` no servidor, além do layout.
