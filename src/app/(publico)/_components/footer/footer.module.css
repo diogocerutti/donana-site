@@ -39,6 +39,16 @@
   font-size: clamp(15px, 4vw, 15px);
 }
 
+.emailContato {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.emailValor {
+  min-height: 1.5em;
+  min-height: 1lh;
+}
+
 @media (max-width: 950px) {
   .footer {
     flex-direction: column;

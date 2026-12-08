@@ -32,6 +32,7 @@ try {
   const { rows: idColumns } = await db.query(`
     SELECT table_name, data_type, is_identity FROM information_schema.columns
     WHERE table_schema = 'public' AND column_name = 'id'
+      AND table_name IN ('user', 'account', 'session', 'verification', 'rateLimit')
   `);
   assert.equal(idColumns.length, 5);
   for (const column of idColumns) {

@@ -54,6 +54,11 @@
   font-size: 16px;
 }
 
+.emailVazio {
+  min-height: 1.5em;
+  min-height: 1lh;
+}
+
 .whatsapp {
   color: #d4af37;
 }

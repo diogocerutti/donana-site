@@ -1,4 +1,7 @@
 import { randomUUID } from "node:crypto";
+import { getEmailDestinatario } from "@/lib/empresa";
+import { emailValido } from "@/lib/validacao-empresa";
+
 export const runtime = "nodejs";
 
 function responder(dados, status) {
@@ -71,15 +74,14 @@ export async function POST(request) {
   }
 
   // Valida o formato do e-mail também no servidor antes do envio.
-  if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  if (!emailValido(email)) {
     return responder({ campo: "email", mensagem: "Campo Inválido" }, 422);
   }
 
   const resendApiKey = process.env.RESEND_API_KEY;
   const remetente = process.env.CONTACT_FROM_EMAIL;
-  const destinatario = process.env.CONTACT_TO_EMAIL;
 
-  if (!resendApiKey || !remetente || !destinatario) {
+  if (!resendApiKey || !remetente) {
     return responder(
       {
         mensagem: "O formulário está temporariamente indisponível.",
@@ -89,6 +91,14 @@ export async function POST(request) {
   }
 
   try {
+    const destinatario = await getEmailDestinatario();
+    if (!emailValido(destinatario)) {
+      return responder(
+        { mensagem: "O formulário está temporariamente indisponível." },
+        503,
+      );
+    }
+
     const respostaEnvio = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {

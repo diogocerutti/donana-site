@@ -2,10 +2,11 @@
 
 import styles from "./dados.module.css";
 import { AdminTitle } from "../_components/text/text";
+import { validarCampoEmpresa, camposEmpresa } from "@/lib/validacao-empresa";
 import { useForm } from "react-hook-form";
 import { useState } from "react";
 
-export default function Dados() {
+export default function Dados({ valoresIniciais }) {
   const [mensagemSucesso, setMensagemSucesso] = useState("");
 
   const {
@@ -16,164 +17,106 @@ export default function Dados() {
     reset,
     formState: { errors, isSubmitting },
   } = useForm({
-    mode: "onBlur", // valida quando sai de um campo
-    defaultValues: {
-      endereco: "",
-      celular: "",
-      telefone: "",
-      email: "",
-      horario: "",
-    },
+    mode: "onBlur",
+    defaultValues: valoresIniciais,
   });
 
   async function onSubmit(dados) {
     clearErrors("root");
     setMensagemSucesso("");
 
-    reset();
-    setMensagemSucesso("✅ E-mail enviado com sucesso!");
+    try {
+      const resposta = await fetch("/api/admin/dados-empresa", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(dados),
+      });
+      const resultado = await resposta.json();
+
+      if (!resposta.ok) {
+        const campo = Object.hasOwn(camposEmpresa, resultado.campo)
+          ? resultado.campo
+          : "root.servidor";
+        setError(
+          campo,
+          { type: "server", message: resultado.mensagem || "Não foi possível salvar os dados da empresa." },
+          { shouldFocus: true },
+        );
+        return;
+      }
+
+      if (!resultado.dados) throw new Error("Resposta de gravação inválida.");
+      reset(resultado.dados);
+      setMensagemSucesso("Dados da empresa salvos com sucesso!");
+    } catch {
+      setError("root.servidor", {
+        type: "server",
+        message: "Não foi possível confirmar se os dados foram salvos.",
+      });
+    }
+  }
+
+  function campo(nome, rotulo, tipo, atributos) {
+    const erro = errors[nome];
+    return (
+      <div className={styles.msgItem}>
+        <label htmlFor={nome}>{rotulo}</label>
+        <input
+          id={nome}
+          type={tipo}
+          readOnly={isSubmitting}
+          required={nome !== "email"}
+          aria-invalid={Boolean(erro)}
+          aria-describedby={erro ? `erro-${nome}` : undefined}
+          {...atributos}
+          {...register(nome, { validate: (valor) => validarCampoEmpresa(nome, valor) })}
+        />
+        {erro && (
+          <p id={`erro-${nome}`} role="alert" className={styles.errorMsg}>
+            {erro.message}
+          </p>
+        )}
+      </div>
+    );
   }
 
   return (
     <div className={styles.page}>
       <AdminTitle title="Dados da Empresa" />
-      <form
-        className={styles.form}
-        onSubmit={handleSubmit(onSubmit)}
-        noValidate
-      >
-        <div className={styles.msgItem}>
-          <label htmlFor="endereco">Endereço*</label>
-          <input
-            readOnly={isSubmitting}
-            maxLength={120}
-            id="endereco"
-            type="text"
-            autoComplete="endereco"
-            placeholder="Digite o endereço"
-            aria-invalid={Boolean(errors.endereco)}
-            aria-describedby={errors.endereco ? "erro-endereco" : undefined}
-            {...register("endereco", {
-              required: "Informe o endereço.",
-              maxLength: {
-                value: 120,
-                message: "O endereço deve ter no máximo 120 caracteres.",
-              },
-              validate: (valor) =>
-                valor.trim().length >= 15 ||
-                "O endereço deve ter pelo menos 15 caracteres.",
-            })}
-            required
-          />
-          {errors.endereco && (
-            <p id="erro-endereco" role="alert" className={styles.errorMsg}>
-              {errors.endereco.message}
-            </p>
-          )}
-        </div>
+      <form className={styles.form} onSubmit={handleSubmit(onSubmit)} noValidate>
+        {campo("endereco", "Endereço*", "text", {
+          autoComplete: "street-address",
+          maxLength: 120,
+          placeholder: "Digite o endereço",
+        })}
         <div className={styles.phoneMail}>
-          <div className={styles.msgItem}>
-            <label htmlFor="email">Telefone</label>
-            <input
-              readOnly={isSubmitting}
-              maxLength={254}
-              required
-              id="email"
-              type="email"
-              autoComplete="email"
-              placeholder="(00)00000-0000"
-              aria-invalid={Boolean(errors.email)}
-              aria-describedby={errors.email ? "erro-email" : undefined}
-              {...register("email", {
-                required: "Informe seu e-mail.",
-                maxLength: {
-                  value: 254,
-                  message: "O e-mail deve ter no máximo 254 caracteres.",
-                },
-                setValueAs: (valor) => valor.trim(),
-                pattern: {
-                  value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-                  message: "Campo Inválido",
-                },
-              })}
-            />
-            {errors.email && (
-              <p id="erro-email" role="alert" className={styles.errorMsg}>
-                {errors.email.message}
-              </p>
-            )}
-          </div>
-          <div className={styles.msgItem}>
-            <label htmlFor="telefone">Telefone Celular</label>
-            <input
-              maxLength={25}
-              readOnly={isSubmitting}
-              id="telefone"
-              type="tel"
-              autoComplete="tel-national"
-              placeholder="(00)00000-0000"
-              aria-invalid={Boolean(errors.telefone)}
-              aria-describedby={errors.telefone ? "erro-telefone" : undefined}
-              {...register("telefone", {
-                maxLength: {
-                  value: 25,
-                  message: "O telefone deve ter no máximo 25 caracteres.",
-                },
-                validate: (valor) => {
-                  // Telefone é opcional.
-                  if (!valor.trim()) return true;
-
-                  if (!/^[\d\s().-]+$/.test(valor)) {
-                    return "Informe um telefone válido com DDD.";
-                  }
-
-                  const numeros = valor.replace(/\D/g, "");
-
-                  return (
-                    /^[1-9]{2}(?:[2-5]\d{7}|9\d{8})$/.test(numeros) ||
-                    "Informe um telefone válido com DDD."
-                  );
-                },
-              })}
-            />
-            {errors.telefone && (
-              <p id="erro-telefone" role="alert" className={styles.errorMsg}>
-                {errors.telefone.message}
-              </p>
-            )}
-          </div>
+          {campo("telefone", "Telefone*", "tel", {
+            autoComplete: "tel-national",
+            maxLength: 25,
+            placeholder: "(00) 0000-0000",
+          })}
+          {campo("celular", "Telefone Celular*", "tel", {
+            autoComplete: "tel-national",
+            maxLength: 25,
+            placeholder: "(00) 00000-0000",
+          })}
         </div>
-        <div className={styles.msgItem}>
-          <label htmlFor="email">E-mail*</label>
-          <input
-            readOnly={isSubmitting}
-            maxLength={254}
-            required
-            id="email"
-            type="email"
-            autoComplete="email"
-            placeholder="seu@email.com"
-            aria-invalid={Boolean(errors.email)}
-            aria-describedby={errors.email ? "erro-email" : undefined}
-            {...register("email", {
-              required: "Informe seu e-mail.",
-              maxLength: {
-                value: 254,
-                message: "O e-mail deve ter no máximo 254 caracteres.",
-              },
-              setValueAs: (valor) => valor.trim(),
-              pattern: {
-                value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-                message: "Campo Inválido",
-              },
-            })}
-          />
-          {errors.email && (
-            <p id="erro-email" role="alert" className={styles.errorMsg}>
-              {errors.email.message}
-            </p>
-          )}
+        {campo("email", "E-mail (opcional)", "email", {
+          autoComplete: "email",
+          maxLength: 254,
+          placeholder: "seu@email.com",
+        })}
+        <div className={styles.phoneMail}>
+          {campo("horarioAb", "Horário de Abertura*", "time")}
+          {campo("horarioFe", "Horário de Fechamento*", "time")}
         </div>
+        {campo("linkWhatsapp", "Link do WhatsApp*", "url")}
+        {campo("linkInstagram", "Link do Instagram*", "url")}
+        {campo("linkFacebook", "Link do Facebook*", "url")}
+        {campo("linkGoogleMaps", "Link de incorporação do Google Maps*", "url")}
+        {campo("emailDestinatario", "E-mail que recebe as mensagens do formulário*", "email", {
+          maxLength: 254,
+        })}
         {errors.root?.servidor && (
           <p role="alert" className={styles.errorMsg}>
             {errors.root.servidor.message}
@@ -183,14 +126,13 @@ export default function Dados() {
         {mensagemSucesso && (
           <div className={styles.success}>
             <p role="status">{mensagemSucesso}</p>
-
             <button
               type="button"
               className={styles.closeSuccess}
               onClick={() => setMensagemSucesso("")}
               aria-label="Fechar"
             >
-              <span aria-hidden="true">×</span>
+              ×
             </button>
           </div>
         )}
@@ -199,7 +141,7 @@ export default function Dados() {
           className={styles.formButton}
           disabled={isSubmitting}
         >
-          {isSubmitting ? "Enviando..." : "Enviar Mensagem"}
+          {isSubmitting ? "Salvando..." : "Salvar"}
         </button>
       </form>
     </div>

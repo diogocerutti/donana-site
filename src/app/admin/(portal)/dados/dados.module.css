@@ -137,21 +137,20 @@
   height: 50px;
   border: 1px solid #ddd;
   border-radius: 10px;
-  background: rgb(200 16 46 / 1);
+  background: rgb(96, 188, 95);
   padding: 12px 20px;
   color: #ffff;
   cursor: pointer;
-  max-width: 210px;
   align-self: center;
   font-weight: bold;
 }
 
 .formButton:hover {
-  background: rgb(42 27 24 / 1);
+  background: rgb(72, 111, 80);
 }
 
 .formButton:hover:not(:disabled) {
-  background: #2a1b18;
+  background: rgb(72, 111, 80);
 }
 
 .formButton:disabled {

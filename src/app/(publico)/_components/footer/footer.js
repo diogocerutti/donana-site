@@ -1,6 +1,5 @@
 "use client";
 
-import data from "@/data/data.json";
 import styles from "./footer.module.css";
 import logo from "@/public/img/logo.png";
 import Navigator from "@/app/(publico)/_components/navigator/navigator";
@@ -10,7 +9,7 @@ import Link from "next/link";
 
 import { playfair } from "@/fonts/fonts";
 
-export default function Footer() {
+export default function Footer({ empresa }) {
   return (
     <div className={styles.footer}>
       <div className={styles.footerItem}>
@@ -20,18 +19,18 @@ export default function Footer() {
           com nossos produtos.
         </p>
         <div className={styles.icons}>
-          <WhatsAppLink>
+          <WhatsAppLink link={empresa.linkWhatsapp}>
             <FaWhatsapp size={20} color="white" />{" "}
           </WhatsAppLink>
           <a
-            href="https://www.facebook.com/apadariadonana/?locale=pt_BR"
+            href={empresa.linkFacebook}
             target="_blank"
             rel="noopener noreferrer"
           >
             <FaFacebookF size={20} color="white" />
           </a>
           <a
-            href="https://www.instagram.com/padariadonana/"
+            href={empresa.linkInstagram}
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -48,17 +47,23 @@ export default function Footer() {
         <p className={`${styles.title} ${playfair.className}`}>Contato</p>
         <div className={styles.contactInfo}>
           <p>📍</p>
-          <p>{data.contact.address}</p>
+          <p>{empresa.endereco}</p>
         </div>
         <div className={styles.contactInfo}>
           <p>📞</p>
-          <WhatsAppLink>
-            <p>{data.contact.cellphone}</p>
+          <WhatsAppLink link={empresa.linkWhatsapp}>
+            <p>{empresa.celular}</p>
           </WhatsAppLink>
         </div>
         <div className={styles.contactInfo}>
-          <p>✉️</p>
-          <a href={`mailto:${data.contact.email}`}>{data.contact.email}</a>
+          <p aria-hidden="true">✉️</p>
+          <div className={styles.emailContato}>
+            <div className={styles.emailValor}>
+              {empresa.email && (
+                <a href={`mailto:${empresa.email}`}>{empresa.email}</a>
+              )}
+            </div>
+          </div>
         </div>
       </div>
     </div>
