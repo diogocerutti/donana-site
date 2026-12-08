@@ -18,10 +18,11 @@ export default function Dados() {
   } = useForm({
     mode: "onBlur", // valida quando sai de um campo
     defaultValues: {
-      nome: "",
-      email: "",
+      endereco: "",
+      celular: "",
       telefone: "",
-      mensagem: "",
+      email: "",
+      horario: "",
     },
   });
 
@@ -42,31 +43,31 @@ export default function Dados() {
         noValidate
       >
         <div className={styles.msgItem}>
-          <label htmlFor="nome">Endereço*</label>
+          <label htmlFor="endereco">Endereço*</label>
           <input
             readOnly={isSubmitting}
             maxLength={120}
-            id="nome"
+            id="endereco"
             type="text"
-            autoComplete="name"
-            placeholder="Digite o seu nome"
-            aria-invalid={Boolean(errors.nome)}
-            aria-describedby={errors.nome ? "erro-nome" : undefined}
-            {...register("nome", {
-              required: "Informe seu nome.",
+            autoComplete="endereco"
+            placeholder="Digite o endereço"
+            aria-invalid={Boolean(errors.endereco)}
+            aria-describedby={errors.endereco ? "erro-endereco" : undefined}
+            {...register("endereco", {
+              required: "Informe o endereço.",
               maxLength: {
                 value: 120,
-                message: "O nome deve ter no máximo 120 caracteres.",
+                message: "O endereço deve ter no máximo 120 caracteres.",
               },
               validate: (valor) =>
-                valor.trim().length >= 5 ||
-                "O nome deve ter pelo menos 5 caracteres.",
+                valor.trim().length >= 15 ||
+                "O endereço deve ter pelo menos 15 caracteres.",
             })}
             required
           />
-          {errors.nome && (
-            <p id="erro-nome" role="alert" className={styles.errorMsg}>
-              {errors.nome.message}
+          {errors.endereco && (
+            <p id="erro-endereco" role="alert" className={styles.errorMsg}>
+              {errors.endereco.message}
             </p>
           )}
         </div>
