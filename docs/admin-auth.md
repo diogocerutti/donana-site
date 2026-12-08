@@ -39,6 +39,13 @@ comando acima sem reaplicar a conversão. O histórico 001/002 mantém o SQL ori
 para outro banco vazio, gere um novo SQL com a configuração atual e inclua também
 as restrições/trigger de `002_user_access.after.sql` na instalação.
 
+Execute `004_account_provider.sql` e `005_account_updated_at_default.sql` no
+DBeaver após a criação da tabela `account`. A primeira migração define `credential`
+como valor padrão de `providerId` e adiciona a constraint `account_provider_allowed`,
+que aceita apenas esse valor. Se o painel passar a usar outro provedor, atualize
+a constraint ao habilitá-lo. A segunda migração define `CURRENT_TIMESTAMP` como
+valor padrão de `account.updatedAt`.
+
 Na versão 1.7.29, `db:check` pode avisar que `userId` deveria ser string apesar de
 `generateId: "serial"`: a comparação de tipos do gerador não considera essa opção
 para as referências, embora seu próprio SQL gere essas colunas como integer.
@@ -57,11 +64,12 @@ e as relações com IDs numéricos; não há migrações pendentes.
 
 O primeiro usuário deve ser provisionado no banco com `active=true` e
 `role='administrador'`. São necessários registros relacionados em `user` e
-`account`: `account.providerId='credential'`, `account.accountId=user.id`,
+`account`: `account.accountId=user.id`,
 `account.userId=user.id` e `account.password` contendo o hash produzido por
-`hashPassword` de `better-auth/crypto`. Não inserir senha em texto puro ou hash
-de outro algoritmo. Preencher os timestamps obrigatórios e usar e-mail/username
-em minúsculas. Omita `user.id` e `account.id`: o banco os gera automaticamente.
+`hashPassword` de `better-auth/crypto`. Ao inserir a conta, use os valores padrão
+de `providerId`, `createdAt` e `updatedAt`. Insira apenas hashes gerados pelo
+Better Auth e use e-mail/username em minúsculas. O banco gera `user.id` e
+`account.id` automaticamente.
 Use o ID retornado ao criar o usuário em `account.userId` e sua representação
 textual em `account.accountId`. Nenhuma conta permanente foi criada nesta etapa.
 

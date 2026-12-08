@@ -1,0 +1,2 @@
+ALTER TABLE public."account"
+  ALTER COLUMN "updatedAt" SET DEFAULT CURRENT_TIMESTAMP;
