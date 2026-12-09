@@ -12,6 +12,7 @@ if (!["check", "generate", "apply"].includes(mode)) {
 
 // This initial migration is deliberately limited to the local development DB.
 if (
+  process.env.DATABASE_URL ||
   process.env.NODE_ENV === "production" ||
   !["localhost", "127.0.0.1", "::1"].includes(process.env.PGHOST) ||
   process.env.PGDATABASE !== "donana_dev"

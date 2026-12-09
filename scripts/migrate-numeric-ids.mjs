@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import assert from "node:assert/strict";
 
 nextEnv.loadEnvConfig(process.cwd(), true);
-if (process.env.NODE_ENV === "production" || process.env.PGDATABASE !== "donana_dev" ||
+if (process.env.DATABASE_URL || process.env.NODE_ENV === "production" || process.env.PGDATABASE !== "donana_dev" ||
   !["localhost", "127.0.0.1", "::1"].includes(process.env.PGHOST)) {
   throw new Error("Migração exclusiva do PostgreSQL local donana_dev.");
 }

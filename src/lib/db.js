@@ -1,29 +1,12 @@
 import "server-only";
 import pg from "pg";
+import { getDatabaseConfig } from "./database-config.mjs";
 
 const { Pool } = pg;
 
 function createPool() {
-  const requiredVariables = [
-    "PGHOST",
-    "PGPORT",
-    "PGDATABASE",
-    "PGUSER",
-    "PGPASSWORD",
-  ];
-
-  for (const variable of requiredVariables) {
-    if (!process.env[variable]) {
-      throw new Error(`Variável de ambiente ausente: ${variable}`);
-    }
-  }
-
   const pool = new Pool({
-    host: process.env.PGHOST,
-    port: Number(process.env.PGPORT),
-    database: process.env.PGDATABASE,
-    user: process.env.PGUSER,
-    password: process.env.PGPASSWORD,
+    ...getDatabaseConfig(),
     max: 5,
     idleTimeoutMillis: 30000,
     connectionTimeoutMillis: 5000,

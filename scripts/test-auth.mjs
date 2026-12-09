@@ -4,7 +4,7 @@ import { randomUUID } from "node:crypto";
 import { hashPassword } from "better-auth/crypto";
 
 nextEnv.loadEnvConfig(process.cwd(), true);
-if (process.env.PGDATABASE !== "donana_dev" || !["localhost", "127.0.0.1"].includes(process.env.PGHOST)) {
+if (process.env.DATABASE_URL || process.env.PGDATABASE !== "donana_dev" || !["localhost", "127.0.0.1"].includes(process.env.PGHOST)) {
   throw new Error("Teste exclusivo do banco local donana_dev.");
 }
 const { db } = await import("../src/lib/db.js");
@@ -32,6 +32,7 @@ try {
   const { rows: idColumns } = await db.query(`
     SELECT table_name, data_type, is_identity FROM information_schema.columns
     WHERE table_schema = 'public' AND column_name = 'id'
+      AND table_name IN ('user', 'account', 'session', 'verification', 'rateLimit')
       AND table_name IN ('user', 'account', 'session', 'verification', 'rateLimit')
   `);
   assert.equal(idColumns.length, 5);
