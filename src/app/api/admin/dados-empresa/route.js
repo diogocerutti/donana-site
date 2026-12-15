@@ -1,4 +1,4 @@
-import { authorizeRequest } from "@/lib/session";
+import { authorizeMutation } from "@/lib/session";
 import { salvarEmpresa } from "@/lib/empresa";
 import { camposEmpresa, validarCampoEmpresa } from "@/lib/validacao-empresa";
 
@@ -6,15 +6,8 @@ export const runtime = "nodejs";
 
 export async function PUT(request) {
   try {
-    const { response } = await authorizeRequest(request);
+    const { response } = await authorizeMutation(request);
     if (response) return response;
-
-    const url = new URL(request.url);
-    const host = request.headers.get("host") || url.host;
-    const origem = new URL(process.env.BETTER_AUTH_URL || `${url.protocol}//${host}`).origin;
-    if (request.headers.get("origin") !== origem) {
-      return Response.json({ mensagem: "Origem da solicitação inválida." }, { status: 403 });
-    }
 
     const entrada = await request.json().catch(() => null);
     if (!entrada || typeof entrada !== "object" || Array.isArray(entrada)) {

@@ -1,9 +1,8 @@
 import styles from "./mission.module.css";
 import { playfair } from "@/fonts/fonts";
 import { TargetIcon, EyeIcon, HeartIcon } from "@/components/svg/svg";
-import data from "@/data/data.json";
 
-export default function Mission() {
+export default function Mission({ missao, visao, valores }) {
   return (
     <div className={styles.valuesBox}>
       <div className={styles.valueItem}>
@@ -11,21 +10,21 @@ export default function Mission() {
           <TargetIcon />
         </div>
         <h1 className={playfair.className}>Missão</h1>
-        <p>{data.contact.mission}</p>
+        <p>{missao}</p>
       </div>
       <div className={styles.valueItem}>
         <div className={styles.icon}>
           <EyeIcon />
         </div>
         <h1 className={playfair.className}>Visão</h1>
-        <p>{data.contact.vision}</p>
+        <p>{visao}</p>
       </div>
       <div className={styles.valueItem}>
         <div className={styles.icon}>
           <HeartIcon />
         </div>
         <h1 className={playfair.className}>Valores</h1>
-        <p>{data.contact.values}</p>
+        <p>{valores}</p>
       </div>
     </div>
   );

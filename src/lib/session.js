@@ -31,3 +31,16 @@ export async function authorizeRequest(request, { manageUsers = false } = {}) {
   }
   return { session };
 }
+
+export async function authorizeMutation(request) {
+  const access = await authorizeRequest(request);
+  if (access.response) return access;
+
+  const url = new URL(request.url);
+  const host = request.headers.get("host") || url.host;
+  const origin = new URL(process.env.BETTER_AUTH_URL || `${url.protocol}//${host}`).origin;
+  if (request.headers.get("origin") !== origin) {
+    return { response: Response.json({ mensagem: "Origem da solicitação inválida." }, { status: 403 }) };
+  }
+  return access;
+}

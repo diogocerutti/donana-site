@@ -1,7 +1,8 @@
 import { requirePanelUser } from "@/lib/authorization";
-import styles from "./principal.module.css";
+import { getPrincipal } from "@/lib/principal";
+import PrincipalForm from "./principal-form";
 
 export default async function Principal() {
   await requirePanelUser();
-  return <div className={styles.page}>Principal</div>;
+  return <PrincipalForm valoresIniciais={await getPrincipal()} />;
 }

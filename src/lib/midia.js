@@ -1,0 +1,7 @@
+import "server-only";
+
+export function apresentarMidia({ id, chave_s3, texto_alternativo = "" }) {
+  const base = process.env.MEDIA_BASE_URL || "https://d7jodb71t7131.cloudfront.net";
+  const caminho = chave_s3.split("/").map(encodeURIComponent).join("/");
+  return { id, src: `${base.replace(/\/+$/, "")}/${caminho}`, alt: texto_alternativo };
+}
