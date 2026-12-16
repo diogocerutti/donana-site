@@ -1,8 +1,6 @@
 export const minimoImagens = 1;
 export const maximoImagens = 7;
 export const minimoCaracteresPrincipal = 10;
-export const tamanhoMaximoImagem = 4 * 1024 * 1024;
-export const tiposImagem = ["image/jpeg", "image/png", "image/webp"];
 
 export const camposPrincipal = {
   titulo: { rotulo: "Título principal", maximo: 100 },

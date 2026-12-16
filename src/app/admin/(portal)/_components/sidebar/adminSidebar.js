@@ -14,8 +14,8 @@ const menuItems = [
     icon: Home,
   },
   {
-    label: "Página Menu",
-    href: "/admin/menu",
+    label: "Cardápios",
+    href: "/admin/cardapios",
     icon: ForkKnife,
   },
   {

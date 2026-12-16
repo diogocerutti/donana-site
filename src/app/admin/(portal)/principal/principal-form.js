@@ -6,13 +6,12 @@ import { useForm } from "react-hook-form";
 import { AdminTitle } from "../_components/text/text";
 import styles from "../dados/dados.module.css";
 import principal from "./principal.module.css";
+import { tamanhoMaximoImagem, tiposImagem } from "@/lib/validacao-midia";
 import {
   camposPrincipal,
   maximoImagens,
   minimoCaracteresPrincipal,
   minimoImagens,
-  tamanhoMaximoImagem,
-  tiposImagem,
   validarQuantidadeImagens,
   validarTextoPrincipal,
 } from "@/lib/validacao-principal";

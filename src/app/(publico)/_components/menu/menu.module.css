@@ -32,7 +32,7 @@
   min-width: 0;
 }
 
-.menuItem:hover {
+a.menuItem:hover {
   transform: scale(1.06);
 }
 
@@ -49,15 +49,27 @@
   font-size: clamp(24px, 10vw, 32px);
   font-weight: bold;
   position: absolute;
+  z-index: 1;
   inset: 0;
   margin: 0;
   padding: 24px 12px 12px;
   color: white;
   text-align: start;
+  overflow-wrap: anywhere;
   background: linear-gradient(to bottom, rgb(0 0 0 / 30%), transparent);
   text-shadow:
     0 0 8px rgb(0 0 0 / 80%),
     0 0 20px rgb(0 0 0 / 60%);
+}
+
+.imageBlank {
+  background-color: white;
+}
+
+.imageBlank .imageName {
+  color: #352b22;
+  background: none;
+  text-shadow: none;
 }
 
 .image {
