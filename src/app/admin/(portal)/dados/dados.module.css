@@ -143,6 +143,7 @@
   cursor: pointer;
   align-self: center;
   font-weight: bold;
+  width: 200px;
 }
 
 .formButton:hover {
@@ -170,5 +171,15 @@
   }
   .phoneMail {
     gap: 20px;
+  }
+}
+
+@media (width < 768px) {
+  .formButton {
+    align-self: stretch;
+    height: auto;
+    min-height: 56px;
+    font-size: 16px;
+    width: auto;
   }
 }

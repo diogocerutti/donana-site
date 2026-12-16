@@ -7,7 +7,7 @@
   grid-template-columns: minmax(0, 1fr);
 
   grid-template-rows:
-    var(--header-height)
+    minmax(var(--header-height), auto)
     minmax(0, 1fr);
 
   grid-template-areas:
@@ -28,11 +28,7 @@
 }
 
 .overlay {
-  position: fixed;
-  top: var(--header-height);
-  left: 0;
-  right: 0;
-  bottom: 0;
+  grid-area: content;
   background-color: rgba(0, 0, 0, 0.5);
   z-index: 10;
 }

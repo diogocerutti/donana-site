@@ -38,11 +38,13 @@ export default function AdminHeader({ sidebarOpen, onToggleSidebar, user }) {
       </div>
 
       <div className={styles.profile}>
-        <span>{user.name} — {user.role === "administrador" ? "Administrador" : "Operador"}</span>
+        <div className={styles.identity}>
+          <span>{user.name}</span> <span className={styles.role}>{user.role === "administrador" ? "Administrador" : "Operador"}</span>
+        </div>
         <button type="button" onClick={sair} disabled={saindo}>
           {saindo ? "Saindo..." : "Sair"}
         </button>
-        {erro && <span role="alert">{erro}</span>}
+        {erro && <span className={styles.profileError} role="alert">{erro}</span>}
       </div>
     </header>
   );

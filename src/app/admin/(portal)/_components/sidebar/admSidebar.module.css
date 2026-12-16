@@ -1,10 +1,8 @@
 .sidebar {
-  grid-area: sidebar;
-  position: fixed;
-  top: var(--header-height);
-  left: 0;
-  bottom: 0;
-  width: var(--sidebar-width);
+  grid-area: content;
+  position: relative;
+  min-height: 0;
+  width: min(var(--sidebar-width), 100%);
   background-color: #334155;
   padding: 16px;
   overflow-y: auto;
@@ -54,10 +52,7 @@
 /* Desktop */
 @media (min-width: 768px) {
   .sidebar {
-    position: relative;
-    top: auto;
-    left: auto;
-    bottom: auto;
+    grid-area: sidebar;
     width: 100%;
     transform: none;
     visibility: visible;
