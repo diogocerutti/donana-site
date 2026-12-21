@@ -1,7 +1,8 @@
 import { requirePanelUser } from "@/lib/authorization";
-import styles from "./sobre-nos.module.css";
+import { getSobreNos } from "@/lib/sobre-nos";
+import FormularioPagina from "../_components/formulario-pagina";
 
 export default async function Sobre() {
   await requirePanelUser();
-  return <div className={styles.page}>Sobre Nós</div>;
+  return <FormularioPagina pagina="sobre-nos" valoresIniciais={await getSobreNos()} />;
 }

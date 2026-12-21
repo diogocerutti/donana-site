@@ -67,8 +67,15 @@ try {
   }
 } catch (error) {
   if (client) await client.query("ROLLBACK").catch(() => {});
-  // SQL errors can contain row data: expose only their code, never credentials/data.
-  console.error("Falha na migração:", error.code || error.message);
+  if (error.code === "28P01" && !client) {
+    console.error("O PostgreSQL recusou as credenciais de conexão (28P01).");
+    console.error(config.connectionString
+      ? "Confira DATABASE_URL_UNPOOLED e DATABASE_URL da branch development no .env.local."
+      : "Confira PGUSER e PGPASSWORD do banco local donana_dev.");
+  } else {
+    // SQL errors can contain row data: expose only their code, never credentials/data.
+    console.error(mode === "check" ? "Falha na verificação:" : "Falha na migração:", error.code || error.message);
+  }
   process.exitCode = 1;
 } finally {
   client?.release();

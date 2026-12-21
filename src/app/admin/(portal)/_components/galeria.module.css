@@ -1,0 +1,77 @@
+.ajuda {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  color: #475569;
+  font-size: 14px;
+}
+
+.miniaturas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.miniatura {
+  display: flex;
+  flex-direction: column;
+  width: min(144px, calc((100% - 12px) / 2));
+  overflow: hidden;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+}
+
+.fotoMiniatura {
+  position: relative;
+  height: 96px;
+}
+
+.fotoMiniatura img {
+  object-fit: cover;
+}
+
+.remover {
+  border: 0;
+  min-height: 36px;
+  padding: 6px;
+  background: rgb(229 231 235);
+  color: rgb(42 27 24);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.remover:hover:not(:disabled) {
+  color: #991b1b;
+  background: #fee2e2;
+}
+
+.remover:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.acoes {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.acoes .cancelar {
+  background: #c62828;
+}
+
+.acoes .cancelar:hover:not(:disabled) {
+  background: #991b1b;
+}
+
+@media (width < 768px) {
+  .acoes > button {
+    flex: 1;
+    min-width: 0;
+    padding-inline: 8px;
+  }
+}

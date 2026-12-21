@@ -1,5 +1,6 @@
 import { authorizeMutation } from "@/lib/session";
 import { salvarPrincipal } from "@/lib/principal";
+import { idsImagensValidos } from "@/lib/validacao-midia";
 import { camposPrincipal, validarQuantidadeImagens, validarTextoPrincipal } from "@/lib/validacao-principal";
 
 export const runtime = "nodejs";
@@ -32,7 +33,7 @@ export async function PUT(request) {
     if (quantidadeValida !== true) {
       return Response.json({ campo: "imagens", mensagem: quantidadeValida }, { status: 422 });
     }
-    if (ids.some(id => !Number.isInteger(id) || id < 1 || id > 2147483647) || new Set(ids).size !== ids.length) {
+    if (!idsImagensValidos(ids)) {
       return Response.json({ campo: "imagens", mensagem: "Selecione imagens válidas e distintas." }, { status: 422 });
     }
 

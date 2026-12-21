@@ -1,8 +1,8 @@
 import { requirePanelUser } from "@/lib/authorization";
 import { getPrincipal } from "@/lib/principal";
-import PrincipalForm from "./principal-form";
+import FormularioPagina from "../_components/formulario-pagina";
 
 export default async function Principal() {
   await requirePanelUser();
-  return <PrincipalForm valoresIniciais={await getPrincipal()} />;
+  return <FormularioPagina pagina="principal" valoresIniciais={await getPrincipal()} />;
 }
