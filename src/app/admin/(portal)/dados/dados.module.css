@@ -133,6 +133,20 @@
   min-width: 0;
 }
 
+.acoes {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.acoes .cancelar {
+  background: #c62828;
+}
+
+.acoes .cancelar:hover:not(:disabled) {
+  background: #991b1b;
+}
+
 .formButton {
   height: 50px;
   border: 1px solid #ddd;
@@ -175,6 +189,12 @@
 }
 
 @media (width < 768px) {
+  .acoes > button {
+    flex: 1;
+    min-width: 0;
+    padding-inline: 8px;
+  }
+
   .formButton {
     align-self: stretch;
     height: auto;

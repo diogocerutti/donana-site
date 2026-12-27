@@ -1,6 +1,7 @@
 "use client";
 
 import styles from "./dados.module.css";
+import AcoesFormulario from "../_components/acoes-formulario";
 import { AdminTitle } from "../_components/text/text";
 import { camposEmpresa, camposOpcionais, maximoObservacoes, validarCampoEmpresa } from "@/lib/validacao-empresa";
 import { useForm } from "react-hook-form";
@@ -15,11 +16,16 @@ export default function Dados({ valoresIniciais }) {
     setError,
     clearErrors,
     reset,
-    formState: { errors, isSubmitting },
+    formState: { errors, isDirty, isReady, isSubmitting },
   } = useForm({
     mode: "onBlur",
     defaultValues: valoresIniciais,
   });
+
+  function cancelar() {
+    reset();
+    setMensagemSucesso("");
+  }
 
   async function onSubmit(dados) {
     clearErrors("root");
@@ -70,7 +76,10 @@ export default function Dados({ valoresIniciais }) {
           aria-invalid={Boolean(erro)}
           aria-describedby={erro ? `erro-${nome}` : undefined}
           {...atributos}
-          {...register(nome, { validate: (valor) => validarCampoEmpresa(nome, valor) })}
+          {...register(nome, {
+            validate: (valor) => validarCampoEmpresa(nome, valor),
+            onChange: () => setMensagemSucesso(""),
+          })}
         />
         {erro && (
           <p id={`erro-${nome}`} role="alert" className={styles.errorMsg}>
@@ -142,13 +151,12 @@ export default function Dados({ valoresIniciais }) {
             </button>
           </div>
         )}
-        <button
-          type="submit"
-          className={styles.formButton}
-          disabled={isSubmitting}
-        >
-          {isSubmitting ? "Salvando..." : "Salvar"}
-        </button>
+        <AcoesFormulario
+          alterado={isDirty}
+          salvando={isSubmitting}
+          ocupado={!isReady || isSubmitting}
+          onCancelar={cancelar}
+        />
       </form>
     </div>
   );

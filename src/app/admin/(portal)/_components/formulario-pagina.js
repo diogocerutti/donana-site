@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
+import AcoesFormulario from "./acoes-formulario";
 import { AdminTitle } from "./text/text";
 import styles from "../dados/dados.module.css";
 import galeria from "./galeria.module.css";
@@ -65,7 +66,6 @@ export default function FormularioPagina({ pagina, valoresIniciais }) {
   const textoInicial = useWatch({ control, name: primeiroCampo, defaultValue: textos[primeiroCampo] });
   const imagensAlteradas = imagens.length !== imagensSalvas.length
     || imagens.some(({ id }, indice) => id !== imagensSalvas[indice].id);
-  const mostrarCancelar = pagina === "sobre-nos" && (isDirty || imagensAlteradas);
 
   function cancelar() {
     reset();
@@ -248,21 +248,12 @@ export default function FormularioPagina({ pagina, valoresIniciais }) {
             </button>
           </div>
         )}
-        <div className={galeria.acoes}>
-          <button type="submit" className={styles.formButton} disabled={ocupado}>
-            {isSubmitting ? "Salvando..." : "Salvar"}
-          </button>
-          {mostrarCancelar && (
-            <button
-              type="button"
-              className={`${styles.formButton} ${galeria.cancelar}`}
-              onClick={cancelar}
-              disabled={ocupado}
-            >
-              Cancelar
-            </button>
-          )}
-        </div>
+        <AcoesFormulario
+          alterado={isDirty || imagensAlteradas}
+          salvando={isSubmitting}
+          ocupado={ocupado}
+          onCancelar={cancelar}
+        />
       </form>
     </div>
   );
