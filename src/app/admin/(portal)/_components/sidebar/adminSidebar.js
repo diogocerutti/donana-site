@@ -24,11 +24,6 @@ const menuItems = [
     icon: Star,
   },
   {
-    label: "Página de Contato",
-    href: "/admin/contato",
-    icon: Contact,
-  },
-  {
     label: "Dados da Empresa",
     href: "/admin/dados",
     icon: Settings,
