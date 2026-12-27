@@ -25,6 +25,9 @@ function linkGoogleMapsValido(valor) {
   return url?.origin === "https://www.google.com" && url.pathname === "/maps/embed" && Boolean(url.searchParams.get("pb"));
 }
 
+export const maximoObservacoes = 100;
+export const camposOpcionais = ["email", "observacoes"];
+
 export const camposEmpresa = {
   endereco: ["Informe um endereço entre 15 e 120 caracteres.", (valor) => valor.length >= 15 && valor.length <= 120],
   telefone: ["Informe um telefone fixo válido com DDD.", telefoneValido],
@@ -32,6 +35,10 @@ export const camposEmpresa = {
   email: ["Informe um e-mail válido ou deixe o campo em branco.", (valor) => !valor || emailValido(valor)],
   horarioAb: ["Informe um horário de abertura válido.", (valor) => formatoHorario.test(valor)],
   horarioFe: ["Informe um horário de fechamento válido.", (valor) => formatoHorario.test(valor)],
+  observacoes: [
+    `As observações devem ter no máximo ${maximoObservacoes} caracteres.`,
+    (valor) => valor.length <= maximoObservacoes,
+  ],
   linkWhatsapp: ["Informe um link HTTPS para o WhatsApp.", linkHttps],
   linkInstagram: ["Informe um link HTTPS para o Instagram.", linkHttps],
   linkFacebook: ["Informe um link HTTPS para o Facebook.", linkHttps],

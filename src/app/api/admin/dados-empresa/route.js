@@ -1,6 +1,6 @@
 import { authorizeMutation } from "@/lib/session";
 import { salvarEmpresa } from "@/lib/empresa";
-import { camposEmpresa, validarCampoEmpresa } from "@/lib/validacao-empresa";
+import { camposEmpresa, camposOpcionais, validarCampoEmpresa } from "@/lib/validacao-empresa";
 
 export const runtime = "nodejs";
 
@@ -16,7 +16,7 @@ export async function PUT(request) {
 
     const dados = {};
     for (const campo of Object.keys(camposEmpresa)) {
-      const valor = campo === "email" ? entrada.email ?? "" : entrada[campo];
+      const valor = camposOpcionais.includes(campo) ? entrada[campo] ?? "" : entrada[campo];
       const erro = validarCampoEmpresa(campo, valor);
       if (erro !== true) {
         return Response.json({ campo, mensagem: erro }, { status: 422 });

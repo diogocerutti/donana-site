@@ -2,7 +2,7 @@
 
 import styles from "./dados.module.css";
 import { AdminTitle } from "../_components/text/text";
-import { validarCampoEmpresa, camposEmpresa } from "@/lib/validacao-empresa";
+import { camposEmpresa, camposOpcionais, maximoObservacoes, validarCampoEmpresa } from "@/lib/validacao-empresa";
 import { useForm } from "react-hook-form";
 import { useState } from "react";
 
@@ -58,14 +58,15 @@ export default function Dados({ valoresIniciais }) {
 
   function campo(nome, rotulo, tipo, atributos) {
     const erro = errors[nome];
+    const Elemento = tipo === "textarea" ? "textarea" : "input";
     return (
       <div className={styles.msgItem}>
         <label htmlFor={nome}>{rotulo}</label>
-        <input
+        <Elemento
           id={nome}
-          type={tipo}
+          type={Elemento === "input" ? tipo : undefined}
           readOnly={isSubmitting}
-          required={nome !== "email"}
+          required={!camposOpcionais.includes(nome)}
           aria-invalid={Boolean(erro)}
           aria-describedby={erro ? `erro-${nome}` : undefined}
           {...atributos}
@@ -110,6 +111,11 @@ export default function Dados({ valoresIniciais }) {
           {campo("horarioAb", "Horário de Abertura*", "time")}
           {campo("horarioFe", "Horário de Fechamento*", "time")}
         </div>
+        {campo("observacoes", "Observações (opcional)", "textarea", {
+          rows: 2,
+          maxLength: maximoObservacoes,
+          placeholder: `Informações sobre o horário de atendimento (até ${maximoObservacoes} caracteres)`,
+        })}
         {campo("linkWhatsapp", "Link do WhatsApp*", "url")}
         {campo("linkInstagram", "Link do Instagram*", "url")}
         {campo("linkFacebook", "Link do Facebook*", "url")}

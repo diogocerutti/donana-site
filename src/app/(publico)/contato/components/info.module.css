@@ -54,6 +54,10 @@
   font-size: 16px;
 }
 
+.observacoes {
+  white-space: pre-line;
+}
+
 .emailVazio {
   min-height: 1.5em;
   min-height: 1lh;

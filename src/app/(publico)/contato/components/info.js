@@ -25,6 +25,11 @@ export function Info({ empresa }) {
           <p className={styles.itemSubtitle}>
             Das {empresa.horarioAb}h às {empresa.horarioFe}h
           </p>
+          {empresa.observacoes && (
+            <p className={`${styles.itemSubtitle} ${styles.observacoes}`}>
+              <strong>OBS:</strong> {empresa.observacoes}
+            </p>
+          )}
         </div>
       </div>
       <div className={styles.infoItem}>

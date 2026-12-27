@@ -8,5 +8,7 @@ export default async function DadosPage() {
     getEmpresaPublica(),
     getEmailDestinatario(),
   ]);
-  return <DadosForm valoresIniciais={{ ...empresa, emailDestinatario }} />;
+  // O cadastro antigo contém um apóstrofo após o número do celular.
+  const celular = empresa.celular.replace(/'$/, "");
+  return <DadosForm valoresIniciais={{ ...empresa, celular, emailDestinatario }} />;
 }

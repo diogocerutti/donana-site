@@ -13,6 +13,7 @@ const dadosIniciais = {
   email: contact.email,
   horarioAb: contact.hourAB,
   horarioFe: contact.hourFE,
+  observacoes: "",
   linkWhatsapp: `https://wa.me/55${contact.cellphone.replace(/\D/g, "")}`,
   linkInstagram: "https://www.instagram.com/padariadonana/",
   linkFacebook: "https://www.facebook.com/apadariadonana/?locale=pt_BR",
@@ -24,6 +25,7 @@ const buscarEmpresa = cache(async () => {
     SELECT endereco, telefone, celular, email,
            left(horario_abertura::text, 5) AS "horarioAb",
            left(horario_fechamento::text, 5) AS "horarioFe",
+           observacoes,
            link_whatsapp AS "linkWhatsapp", link_instagram AS "linkInstagram",
            link_facebook AS "linkFacebook", link_google_maps AS "linkGoogleMaps",
            email_destinatario AS "emailDestinatario"
@@ -45,6 +47,7 @@ export async function getEmpresaPublica() {
     email: empresa.email?.trim() || "",
     horarioAb: empresa.horarioAb,
     horarioFe: empresa.horarioFe,
+    observacoes: empresa.observacoes?.trim() || "",
     linkWhatsapp: empresa.linkWhatsapp ?? dadosIniciais.linkWhatsapp,
     linkInstagram: empresa.linkInstagram ?? dadosIniciais.linkInstagram,
     linkFacebook: empresa.linkFacebook ?? dadosIniciais.linkFacebook,
@@ -61,8 +64,8 @@ export async function salvarEmpresa(dados) {
   await db.query(`
     INSERT INTO public.empresa (
       id, endereco, telefone, celular, email, horario_abertura, horario_fechamento,
-      link_whatsapp, link_instagram, link_facebook, link_google_maps, email_destinatario
-    ) VALUES (1, $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
+      link_whatsapp, link_instagram, link_facebook, link_google_maps, email_destinatario, observacoes
+    ) VALUES (1, $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)
     ON CONFLICT (id) DO UPDATE SET
       endereco = EXCLUDED.endereco,
       telefone = EXCLUDED.telefone,
@@ -74,10 +77,11 @@ export async function salvarEmpresa(dados) {
       link_instagram = EXCLUDED.link_instagram,
       link_facebook = EXCLUDED.link_facebook,
       link_google_maps = EXCLUDED.link_google_maps,
-      email_destinatario = EXCLUDED.email_destinatario
+      email_destinatario = EXCLUDED.email_destinatario,
+      observacoes = EXCLUDED.observacoes
   `, [
     dados.endereco, dados.telefone, dados.celular, dados.email || null,
     dados.horarioAb, dados.horarioFe, dados.linkWhatsapp, dados.linkInstagram,
-    dados.linkFacebook, dados.linkGoogleMaps, dados.emailDestinatario,
+    dados.linkFacebook, dados.linkGoogleMaps, dados.emailDestinatario, dados.observacoes,
   ]);
 }
